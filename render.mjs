@@ -23,17 +23,17 @@ async function stats(){
 }
 const data=process.argv[2]?JSON.parse(read(process.argv[2])):await stats()
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const svg=['<svg xmlns="http://www.w3.org/2000/svg" width="985" height="530" viewBox="0 0 985 530" font-family="DejaVu Sans Mono,monospace" font-size="15.5" fill="#e6edf3"><rect width="985" height="530" rx="15" fill="#161b22"/>']
-const label=(x,y,s,c='#e6edf3',anchor='start')=>svg.push('<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+anchor+'">'+esc(s)+'</text>')
-svg.push('<g font-size="5.22" fill="#e6edf3" xml:space="preserve">')
-read('portrait.txt').split('\n').forEach((line,i)=>{if(line.trim())svg.push('<text x="14" y="'+(22+i*6.56).toFixed(2)+'">'+esc(line)+'</text>')})
+const svg=['<svg xmlns="http://www.w3.org/2000/svg" width="985" height="530" viewBox="0 0 985 530" font-family="DejaVu Sans Mono,monospace" font-size="15.5" fill="#cdd6f4"><rect width="985" height="530" rx="15" fill="#1e1e2e"/>']
+const label=(x,y,s,c='#cdd6f4',anchor='start')=>svg.push('<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+anchor+'">'+esc(s)+'</text>')
+svg.push('<g font-size="5.22" fill="#cdd6f4" xml:space="preserve">')
+read('portrait.txt').split('\n').forEach((line,i)=>{Array.from(line).forEach((ch,j)=>{if(ch!==' ')svg.push('<text x="'+(14+j*3.14).toFixed(2)+'" y="'+(22+i*6.56).toFixed(2)+'">'+esc(ch)+'</text>')})})
 svg.push('</g>')
 let y=31
-function title(t){label(390,y,t);svg.push('<path d="M'+(402+t.length*9.4)+' '+(y-5)+'H966" stroke="#84909e"/>');y+=20}
+function title(t){label(390,y,t);svg.push('<path d="M'+(402+t.length*9.4)+' '+(y-5)+'H966" stroke="#585b70"/>');y+=20}
 function field(k,v,x=390,end=966){
  const a=x+30+k.length*9.35,b=end-String(v).length*9.35-9
- label(x,y,'·','#65717e');label(x+17,y,k+':','#e3b341');label(end,y,v,'#79c0ff','end')
- if(b>a)svg.push('<path d="M'+a+' '+(y-3)+'H'+b+'" stroke="#56606c" stroke-width="2" stroke-dasharray="2 7"/>')
+ label(x,y,'·','#585b70');label(x+17,y,k+':','#cba6f7');label(end,y,v,'#a6e3a1','end')
+ if(b>a)svg.push('<path d="M'+a+' '+(y-3)+'H'+b+'" stroke="#585b70" stroke-width="2" stroke-dasharray="2 7"/>')
 }
 for(const section of cfg.sections){
  if(section.title)title(section.title)
