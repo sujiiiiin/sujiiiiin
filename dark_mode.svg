@@ -81,8 +81,8 @@
 <path d="M438.7 48H844.8" stroke="#56606c" stroke-width="2" stroke-dasharray="2 7"/>
 <text x="390" y="71" fill="#65717e" text-anchor="start">·</text>
 <text x="407" y="71" fill="#e3b341" text-anchor="start">Uptime.GitHub:</text>
-<text x="966" y="71" fill="#79c0ff" text-anchor="end">2 years, 1 month, 16 days</text>
-<path d="M541.55 68H723.25" stroke="#56606c" stroke-width="2" stroke-dasharray="2 7"/>
+<text x="966" y="71" fill="#79c0ff" text-anchor="end">2 years, 1 months, 16 days</text>
+<path d="M541.55 68H713.9" stroke="#56606c" stroke-width="2" stroke-dasharray="2 7"/>
 <text x="390" y="91" fill="#65717e" text-anchor="start">·</text>
 <text x="407" y="91" fill="#e3b341" text-anchor="start">Host:</text>
 <text x="966" y="91" fill="#79c0ff" text-anchor="end">Tsinghua University / EPFL</text>
