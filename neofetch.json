@@ -1,0 +1,118 @@
+{
+  "coloredImage": false,
+  "backgroundColor": "#f6f8fa, #161b22",
+  "separatorColor": "#c5ced8, #484f58",
+  "imageColor": "#24292f, #c9d1d9",
+  "sections": [
+    {
+      "title": "yiqing@github",
+      "fields": [
+        {
+          "key": "OS",
+          "value": "macOS, Linux",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "Uptime.GitHub",
+          "value": "{{uptime}}",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "Host",
+          "value": "Tsinghua University / EPFL",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "Kernel",
+          "value": "Computer Science",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "IDE",
+          "value": "VS Code",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "key": "Languages.Programming",
+          "value": "Python, C/C++",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "Languages.Computer",
+          "value": "LaTeX, Markdown, Bash",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "Languages.Real",
+          "value": "Chinese, English, French (learning)",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "key": "Hobbies.Software",
+          "value": "3D/4D Vision, Generative AI",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "Hobbies.Offline",
+          "value": "Travel, Hiking, Art",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        }
+      ]
+    },
+    {
+      "title": "- Contact",
+      "fields": [
+        {
+          "key": "GitHub",
+          "value": "{{username}}",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "title": "- GitHub Stats",
+    "rows": [
+      {
+        "left": {
+          "key": "Repos",
+          "value": "{{repos}}"
+        },
+        "right": {
+          "key": "Stars",
+          "value": "{{stars}}"
+        }
+      },
+      {
+        "left": {
+          "key": "Commits",
+          "value": "{{commits}}"
+        },
+        "right": {
+          "key": "Followers",
+          "value": "{{followers}}"
+        }
+      },
+      "loc"
+    ]
+  }
+}
