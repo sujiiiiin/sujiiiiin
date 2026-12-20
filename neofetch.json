@@ -71,7 +71,7 @@
         },
         {
           "key": "Hobbies.Offline",
-          "value": "Travel, Hiking, Art",
+          "value": "Soccer, Travel, Art, Table Tennis",
           "keyColor": "#9a5700, #e3b341",
           "valueColor": "#174b7f, #79c0ff"
         }
@@ -81,8 +81,32 @@
       "title": "- Contact",
       "fields": [
         {
-          "key": "GitHub",
-          "value": "{{username}}",
+          "key": "Email.Personal",
+          "value": "sujindu403@gmail.com",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "Email.Work",
+          "value": "dyq24@mails.tsinghua.edu.cn",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "X/Twitter",
+          "value": "@YiqingDu_0321",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "Ins",
+          "value": "@Vienna_yiqing",
+          "keyColor": "#9a5700, #e3b341",
+          "valueColor": "#174b7f, #79c0ff"
+        },
+        {
+          "key": "RedNote",
+          "value": "@suiiiiiiii",
           "keyColor": "#9a5700, #e3b341",
           "valueColor": "#174b7f, #79c0ff"
         }
@@ -114,5 +138,6 @@
       },
       "loc"
     ]
-  }
+  },
+  "image": "https://raw.githubusercontent.com/sujiiiiin/sujiiiiin/main/assets/portrait.webp"
 }
