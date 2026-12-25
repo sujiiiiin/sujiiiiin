@@ -17,8 +17,30 @@ jobs:
         run: node render.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: |
+      - name: Commit refreshed card safely
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dark_mode.svg
-          git diff --cached --quiet || (git commit -m "Refresh profile stats" && git push)
+          if git diff --cached --quiet; then
+            echo "No card changes"
+            exit 0
+          fi
+          git commit -m "Refresh profile stats"
+          # A scheduled job can race with a manual edit. Rebase before pushing.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict: preserving remote changes rather than force pushing"
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Profile updated"
+              exit 0
+            fi
+            echo "Concurrent push detected, retrying ($attempt/3)"
+            sleep 2
+          done
+          echo "Could not push after retries"
+          exit 1
