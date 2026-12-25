@@ -3,8 +3,20 @@ const read=p=>readFileSync(p,'utf8')
 const cfg=JSON.parse(read('neofetch.json'))
 const username='sujiiiiin'
 async function api(path){
- const res=await fetch('https://api.github.com/users/'+username+path)
- if(!res.ok) throw Error('GitHub HTTP '+res.status)
+ const url='https://api.github.com/users/'+username+path
+ const headers={
+  'Accept':'application/vnd.github+json',
+  'User-Agent':'github-profile-card',
+  'X-GitHub-Api-Version':'2022-11-28'
+ }
+ if(process.env.GITHUB_TOKEN) headers.Authorization='Bearer '+process.env.GITHUB_TOKEN
+ const res=await fetch(url,{headers})
+ if(!res.ok){
+  const body=await res.json().catch(()=>({}))
+  const reset=res.headers.get('x-ratelimit-reset')
+  const resetAt=reset?new Date(Number(reset)*1000).toISOString():'unknown'
+  throw Error('GitHub API '+res.status+' for '+url+': '+(body.message||res.statusText)+'; remaining='+res.headers.get('x-ratelimit-remaining')+'; reset='+resetAt)
+ }
  return res.json()
 }
 async function stats(){
